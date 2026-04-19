@@ -1,0 +1,98 @@
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #f4f6f9;
+}
+
+.container {
+  display: flex;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 220px;
+  height: 100vh;
+  background: #1f3b57;
+  color: white;
+  padding: 20px;
+  text-decoration: none; 
+}
+
+.sidebar h2 {
+  margin-bottom: 20px;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar li {
+  padding: 10px 0;
+  cursor: pointer;
+}
+
+/* Main */
+
+.main {
+  flex: 1;
+  padding: 20px;
+}
+
+/* Topbar */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.topbar input {
+  padding: 8px;
+  width: 200px;
+}
+
+/* Cards */
+.cards {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.card {
+  flex: 1;
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Sections */
+.sections {
+  display: flex;
+  gap: 15px;
+}
+
+.box {
+  flex: 1;
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+}
+a{
+    color: white;
+    text-decoration: none;
+    padding: 5px;
+};
+
+li:hover span{
+    padding-right: 25px;
+
+};
+
+
+li:hover span:after {
+  opacity: 1;
+  right: 0;
+
+};
+

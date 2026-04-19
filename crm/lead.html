@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CRM - Leads</title>
+<link rel="stylesheet" href="lead.css">
+
+</head>
+<body>
+
+<div class="header">
+    <h2>Leads</h2>
+    <button onclick="openModal()">+ Add Lead</button>
+</div>
+
+<div class="container">
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Company</th>
+            <th>Status</th>
+            <th>Source</th>
+        </tr>
+    </thead>
+    <tbody id="leadTable">
+        <!-- Data will come here -->
+    </tbody>
+</table>
+</div>
+
+<!-- Modal -->
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <h3>Add Lead</h3>
+        <input type="text" id="name" placeholder="Name">
+        <input type="text" id="company" placeholder="Company">
+
+        <select id="status">
+            <option value="new">New</option>
+            <option value="contacted">Contacted</option>
+            <option value="qualified">Qualified</option>
+            <option value="proposal">Proposal</option>
+            <option value="converted">Converted</option>
+            <option value="lost">Lost</option>
+        </select>
+
+        <input type="text" id="source" placeholder="Source">
+
+        <button onclick="addLead()">Save</button>
+
+    </div>
+</div>
+
+<script src="lead.js"></script>
+
+</body>
+</html>

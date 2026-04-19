@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CRM - Accounts</title>
+<link rel="stylesheet" href="account.css">
+
+</head>
+<body>
+
+<!-- Header -->
+<div class="header">
+    <h2>Accounts</h2>
+    <button onclick="openModal()">+ Add Account</button>
+</div>
+
+<!-- Table -->
+<div class="container">
+<table>
+    <thead>
+        <tr>
+            <th>Company</th>
+            <th>Industry</th>
+            <th>Phone</th>
+            <th>Type</th>
+            <th>Owner</th>
+        </tr>
+    </thead>
+    <tbody id="accountTable">
+        <!-- Accounts will appear here -->
+    </tbody>
+</table>
+</div>
+
+<!-- Modal -->
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <h3>Add Account</h3>
+
+        <input type="text" id="company" placeholder="Company Name">
+
+        <select id="industry">
+            <option>IT</option>
+            <option>Finance</option>
+            <option>Education</option>
+            <option>Healthcare</option>
+            <option>Manufacturing</option>
+        </select>
+
+        <input type="text" id="phone" placeholder="Phone Number">
+
+        <select id="type">
+            <option>Customer</option>
+            <option>Prospect</option>
+            <option>Vendor</option>
+            <option>Partner</option>
+        </select>
+
+        <input type="text" id="owner" placeholder="Account Owner">
+
+        <button onclick="addAccount()">Save</button>
+    </div>
+</div>
+
+<script>
+let accounts = [];
+
+function openModal() {
+    document.getElementById("modal").style.display = "block";
+}
+
+function addAccount() {
+    let company = document.getElementById("company").value;
+    let industry = document.getElementById("industry").value;
+    let phone = document.getElementById("phone").value;
+    let type = document.getElementById("type").value;
+    let owner = document.getElementById("owner").value;
+
+    accounts.push({ company, industry, phone, type, owner });
+    renderAccounts();
+
+    document.getElementById("modal").style.display = "none";
+}
+
+function renderAccounts() {
+    let table = document.getElementById("accountTable");
+    table.innerHTML = "";
+
+    accounts.forEach(acc => {
+        table.innerHTML += `
+        <tr>
+            <td>${acc.company}</td>
+            <td>${acc.industry}</td>
+            <td>${acc.phone}</td>
+            <td>${acc.type}</td>
+            <td>${acc.owner}</td>
+        </tr>`;
+    });
+}
+</script>
+
+</body>
+</html>
